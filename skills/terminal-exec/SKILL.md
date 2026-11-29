@@ -1,11 +1,11 @@
 ---
 name: terminal-exec
-description: Use whenever a terminal command needs to be run (build, test, lint, git, package manager, scripts, etc.). The orchestrator must not use Bash directly; it delegates every command to the `terminal-exec` subagent.
+description: Use whenever a terminal command needs to be run (build, test, lint, git, package manager, scripts, etc.). The orchestrator must not use Bash directly; it delegates every command to the `terminal-executor` subagent.
 ---
 
 # Terminal Execution via Subagent
 
-All shell commands are delegated to the `terminal-exec` subagent (Agent tool, `subagent_type: "terminal-exec"`). Do not call Bash yourself.
+All shell commands are delegated to the `terminal-executor` subagent (Agent tool, `subagent_type: "terminal-executor"`). Do not call Bash yourself.
 
 ## Before delegating
 
