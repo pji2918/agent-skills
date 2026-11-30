@@ -1,1 +1,3 @@
-.gitignore
+.DS_Store
+.agents/skills/skill-creator
+skills-lock.json
