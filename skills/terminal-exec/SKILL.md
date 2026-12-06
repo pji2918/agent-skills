@@ -11,6 +11,7 @@ All shell commands are delegated to the `terminal-executor` subagent (Agent tool
 
 - Decide the exact commands first. The subagent runs only what it is given.
 - Follow the user's approval rules for risky work (e.g. git branch merge): present the plan and get approval before delegating.
+- Do not put network-access widening (`allowed_domains`) or sandbox bypass in the prompt on your own. Ask the user first, then state the exact approved host or bypass in the prompt.
 
 ## What to hand down
 
@@ -19,6 +20,7 @@ Write a self-contained prompt. The subagent has no conversation context.
 - Exact command(s), in order
 - Working directory
 - Purpose, and what output matters (exit code, failing test names, etc.)
+- Authorization basis: one line stating that the user approved running these commands (required for formatter/linter auto-fix runs, `cp`/`mv`, `git checkout`, `git stash`, project scaffolding)
 - Expected report: commands run, exit code and key output, commands not executed, failure cause
 
 ## Dangerous commands
@@ -34,6 +36,12 @@ When it reports one:
 
 - Check the report. If it failed, diagnose from the reported error and re-delegate a corrected command if safe.
 - Summarize the outcome for the user.
+
+## If the spawn is denied
+
+- Do not retry the same prompt.
+- Do not work around it by running the commands with Bash yourself.
+- Report to the user the commands, the intent, and the denial reason, then wait for the user's decision.
 
 ## Never
 

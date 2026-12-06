@@ -19,6 +19,7 @@ Everything else, including one-line fixes, config files, and docs, goes to `code
 - Resolve ambiguity first. `code-editor` does not guess, so ask the user about unclear requirements or important decisions before delegating.
 - Follow the user's approval rules for risky work (changing existing code, adding features): present the plan and get approval before delegating.
 - Read the relevant code yourself (Read/Grep/Glob are fine) so the instruction is concrete.
+- Confirm the user actually requested or approved this edit. If the latest user input is only an interruption or a vague confirmation (e.g. "ok", "그래."), re-confirm with the user before delegating.
 
 ## What to hand down
 
@@ -27,6 +28,8 @@ Write a self-contained prompt. The subagent has no conversation context.
 - Target files (full paths) and what to change
 - The exact logic or behavior to implement
 - Constraints: follow existing style, reuse existing code (name known candidates), stay in scope
+- Authorization basis: one line quoting the user's request or the approved plan, stating that the user approved this edit
+- Scope limit: list every file that may be edited by full path; say whether any protected path (`.claude/`, `.agents/`, settings, hooks) is included and that the user approved it
 - Expected report: changed files, summary per file, unresolved points
 
 ## After delegating
@@ -34,6 +37,12 @@ Write a self-contained prompt. The subagent has no conversation context.
 - Review the reported changes (Read the edited files if needed). Do not trust the summary blindly.
 - If the result is wrong or incomplete, re-delegate with corrected instructions rather than editing directly.
 - Summarize the outcome for the user. Verification commands (build, test) go through the `terminal-exec` skill.
+
+## If the spawn is denied
+
+- Do not retry the same prompt.
+- Do not work around it by editing directly with Edit/Write/NotebookEdit or by using Bash.
+- Report to the user the target files, the intent, and the denial reason, then wait for the user's decision.
 
 ## Never
 
