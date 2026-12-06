@@ -1,3 +1,5 @@
 .DS_Store
 .agents/skills/skill-creator
 skills-lock.json
+pnpm-lock.yaml
+.claude/settings.local.json

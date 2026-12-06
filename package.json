@@ -1,0 +1,24 @@
+{
+    "name": "agent-skills",
+    "version": "0.0.0",
+    "description": "",
+    "private": "true",
+    "scripts": {
+        "fmt": "prettier --write ."
+    },
+    "keywords": [],
+    "author": "pji2918",
+    "license": "Apache-2.0",
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.26.0",
+            "onFail": "download"
+        }
+    },
+    "packageManager": "pnpm@12.26.0",
+    "type": "module",
+    "devDependencies": {
+        "prettier": "^3.10.2"
+    }
+}
