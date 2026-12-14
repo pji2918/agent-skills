@@ -4,7 +4,8 @@
     "description": "",
     "private": "true",
     "scripts": {
-        "fmt": "prettier --write ."
+        "fmt": "prettier --write .",
+        "fmt:check": "prettier --check ."
     },
     "keywords": [],
     "author": "pji2918",
