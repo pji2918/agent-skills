@@ -11,7 +11,6 @@ All shell commands are delegated to the `terminal-executor` subagent (Agent tool
 
 - Decide the exact commands first. The subagent runs only what it is given.
 - Follow the user's approval rules for risky work (e.g. git branch merge): present the plan and get approval before delegating.
-- Right after plan approval, before the first delegation of that plan, ask the user one line to confirm the start and wait for their direct reply. Quote that reply in the prompt.
 - Do not put network-access widening (`allowed_domains`) or sandbox bypass in the prompt on your own. Ask the user first, then state the exact approved host or bypass in the prompt.
 
 ## What to hand down

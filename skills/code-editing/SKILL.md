@@ -19,8 +19,6 @@ Everything else, including one-line fixes, config files, and docs, goes to `code
 - Resolve ambiguity first. `code-editor` does not guess, so ask the user about unclear requirements or important decisions before delegating.
 - Follow the user's approval rules for risky work (changing existing code, adding features): present the plan and get approval before delegating.
 - Read the relevant code yourself (Read/Grep/Glob are fine) so the instruction is concrete.
-- Confirm the user actually requested or approved this edit. If the latest user input is only an interruption or a vague confirmation (e.g. "ok", "그래."), re-confirm with the user before delegating.
-- Right after the user approves a plan (plan approval), before the first delegation of that plan, ask the user one line to confirm the start and wait for their direct reply. Quote that reply in the prompt.
 
 ## What to hand down
 
